@@ -16,7 +16,7 @@ function About() {
         >
             <div className="about-header">
                 <div className="about-content">
-                    <p className="my-name">My name is</p>
+                    <p className="my-name"> My name is:</p>
                     <h1>Vinicius Santos Silva</h1>
                     <div className="mobile-image"/>
                     <div className="about-text">

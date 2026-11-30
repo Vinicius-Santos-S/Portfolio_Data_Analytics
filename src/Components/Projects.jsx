@@ -68,8 +68,8 @@ function Projects() {
                                 color: selectedTech === techName ? "#E5E9DB" : "#1E1F1D"
                             }} 
                             whileHover={{ 
-                                backgroundColor: "#d3d8c9",
-                                color: "#1E1F1D"
+                                backgroundColor: selectedTech === techName ? "#1E1F1D" : "#d3d8c9",
+                                color: selectedTech === techName ? "#E5E9DB" : "#1E1F1D"
                             }}
                             onClick={onClick}
                             item={techName}
