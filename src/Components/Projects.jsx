@@ -44,6 +44,7 @@ function Projects() {
     ]
 
     const filteredProjects = selectedTech ? data.filter(project => project.technologies.some(tech => tech.techName === selectedTech)) : data
+    
 
     return (
         <motion.div 

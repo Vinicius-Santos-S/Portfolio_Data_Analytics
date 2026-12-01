@@ -14,7 +14,6 @@ $accent-color: #d3d8c9;
     font-weight: 600;
     font-style: normal;
     color: $secondary-color;
-    // border: 1px solid purple;
 }
 
 .routePage {
@@ -31,6 +30,12 @@ $accent-color: #d3d8c9;
 }
 
 ::-webkit-scrollbar {
-    display: none;
+    width: 4px;
 }
     
+::-webkit-scrollbar-track {
+    background: $primary-color;
+}
+::-webkit-scrollbar-thumb {
+    background: $secondary-color;
+}   

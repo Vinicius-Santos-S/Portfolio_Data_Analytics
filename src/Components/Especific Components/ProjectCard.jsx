@@ -1,15 +1,32 @@
 import "../../Style/Especific Components/projectCard.scss"
-import { motion } from "motion/react"
-import { useState } from "react"
+import { motion, useInView} from "motion/react"
+import { isMobile } from 'react-device-detect';
+import { useState, useRef  } from "react"
 import OpenInNewIcon from "../../assets/open_in_new.svg?react";
 
 
+// Calculando o contraste de cores para o texto baseado na cor de fundo
+function getContrastColor(backgroundcolor) {
+    const hex = backgroundcolor.replace('#', '');
+
+    const r = parseInt(hex.substring(0, 2), 16);
+    const g = parseInt(hex.substring(2, 4), 16);
+    const b = parseInt(hex.substring(4, 6), 16);
+
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b);
+
+    return luminance > 128 ? '#1E1F1D' : '#E5E9DB';
+}
+
 function ProjectCard({ id, dataTunnel }) {
+    const ref = useRef(null)
+    const isInView = useInView(ref, {margin: "-300px" })
     const [isHovered, setIsHovered] = useState(false);
 
     return (
         <motion.a
-            layout 
+            layout
+            ref={ref} 
             href={dataTunnel.link} 
             target="_blank" 
             rel="noopener noreferrer"
@@ -25,7 +42,8 @@ function ProjectCard({ id, dataTunnel }) {
         >
             <motion.div 
                 className="project-card-content"
-                animate={{ opacity: isHovered ? 1 : 0 }}
+                animate={{ opacity: 
+                    isInView && isMobile || !isMobile && isHovered ? 1 : 0 }}
             >
                 <div className="project-card-info">
                     <div className="project-card-header">
@@ -40,7 +58,7 @@ function ProjectCard({ id, dataTunnel }) {
                             <li 
                                 key={index}
                                 style={{
-                                    color: "#f2f2f2",
+                                    color: getContrastColor(tech.techColor),
                                     backgroundColor: tech.techColor
                                 }}
                             >

@@ -58,7 +58,16 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow-y: scroll;
 }
+
+.project-card-container .project-card-content .project-card-info::-webkit-scrollbar-track {
+    background: style.$primary-color;
+}
+
+.project-card-container .project-card-content .project-card-info::-webkit-scrollbar-thumb {
+    background: style.$accent-color;
+}   
 
 .project-card-container .project-card-content .project-card-info h2 {
     font-weight: 700;
