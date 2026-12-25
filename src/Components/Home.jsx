@@ -51,7 +51,7 @@ function Home() {
                     <h1 className="home-title">Welcome to my Portfolio!</h1>
                     <hr />  
                     <p className="home-description">Here you will find some of my projects and studies in Data Science and Data Analysis. This space was created to share my learning journey, my skills with data, and the solutions I have been developing along the way.</p>
-                    <p>Feel free to explore the projects and follow my growth in the world of data. 🔥</p>
+                    <p>Feel free to explore the projects and follow my growth in the world of data.</p>
                 </div>
                 <NavLink className="about-link-container" to="/about" end>
                     <motion.div

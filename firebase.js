@@ -19,19 +19,16 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const projectCollection = collection(db, "projects")
 
 const getData = async (type) => {
-    if (type === "projects") {
-        const querySnapshot = await getDocs(projectCollection)
-        console.log("request")
-        return querySnapshot.docs.map(doc => ({
-            id: doc.id, 
-            ...doc.data().projectInfo
-        }))
-    } else {
-        console.log("Nada")
-    }
+    const querySnapshot = await getDocs(collection(db, type))
+    console.log("request")
+    const datafetched = querySnapshot.docs.map(doc => ({
+        id: doc.id, 
+        ...doc.data()
+    }))
+    console.log(datafetched)
+    return datafetched
 }
 
 
